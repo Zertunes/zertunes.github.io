@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Editor — Portfolio</title>
+  <link rel="icon" href="data/zertunes/files/images/photo.jpg">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/editor.css">
+</head>
+<body>
+  <header class="bar">
+    <strong>Editor</strong>
+    <div id="profiles"></div>
+    <div class="group">
+      <button type="button" id="undo" title="Undo (Ctrl+Z)">↶ Undo</button>
+      <button type="button" id="redo" title="Redo (Ctrl+Shift+Z)">↷ Redo</button>
+    </div>
+    <span id="status" role="status"></span>
+    <div class="group right">
+      <button type="button" id="zip" title="Download the changed files as a .zip">Download .zip</button>
+      <button type="button" id="save" class="primary" title="Write the changes into your website folder (Ctrl+S)">Save to folder</button>
+      <a class="button" href="index.html" target="_blank" id="open">Open site</a>
+    </div>
+  </header>
+  <div id="notice" hidden></div>
+  <div class="mobile-switch"><button type="button" data-view="panel" aria-pressed="true">Edit</button><button type="button" data-view="stage" aria-pressed="false">Preview</button></div>
+  <main class="split">
+    <section class="panel" aria-label="Editor panel">
+      <nav class="tabs" id="tabs"></nav>
+      <div id="form"></div>
+    </section>
+    <div class="resize" id="resize" title="Drag to resize"></div>
+    <section class="stage" aria-label="Preview">
+      <div class="stage-bar">
+        <div class="seg" id="device"><button type="button" data-device="desktop" aria-pressed="true">Desktop</button><button type="button" data-device="phone" aria-pressed="false">Phone</button><button type="button" data-device="pdf" aria-pressed="false">PDF CV</button></div>
+        <div class="seg" id="plang"></div>
+        <label class="check"><input type="checkbox" id="picking" checked> Click preview to edit</label>
+        <button type="button" id="gohome">Home page</button>
+      </div>
+      <p id="hint" role="status" hidden></p>
+      <div class="frame-box" id="box"><iframe id="frame" title="Preview"></iframe></div>
+    </section>
+  </main>
+  <dialog id="dialog"></dialog>
+  <script src="data/main.js"></script>
+  <script src="js/load.js"></script>
+  <script src="assets/icons/library.js"></script>
+  <script>if (window.PROFILE_LOCAL && (window.LOCAL_PROFILES || []).length) document.write('<script src="assets/icons/private/library.js"><\/script>');</script>
+  <script src="js/icon-lib.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/editor-files.js"></script>
+  <script src="js/editor.js"></script>
+</body>
+</html>

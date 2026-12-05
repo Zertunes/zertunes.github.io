@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sérgio Antunes — Portfolio</title>
+  <meta name="description" content="Sérgio Antunes — Multimedia Technician in Lisbon. Portfolio and CV.">
+  <meta property="og:title" content="Sérgio Antunes — Portfolio">
+  <meta property="og:description" content="Multimedia Technician in Lisbon. Portfolio and CV.">
+  <!-- After publishing, replace with the full address so link previews show your photo -->
+  <meta property="og:image" content="data/zertunes/files/images/photo.jpg">
+  <link rel="icon" href="data/zertunes/files/images/photo.jpg">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/site.css" media="screen">
+  <link rel="stylesheet" href="css/cv.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header id="nav"></header>
+  <main id="main" tabindex="-1">
+    <div id="home"></div>
+    <div id="page" hidden></div>
+  </main>
+  <footer id="contact"></footer>
+  <article id="cv" aria-label="CV"></article>
+  <noscript><p style="padding:24px">This portfolio needs JavaScript. Email: zertunes@proton.me</p></noscript>
+
+  <script>
+    // Shows a readable message if a content file has a typo
+    addEventListener("error", function (e) {
+      if (!e.filename) return;
+      var box = document.createElement("pre");
+      box.className = "error-box";
+      box.textContent = "There is a typo in " + e.filename.split("/").slice(-2).join("/") +
+        " near line " + e.lineno + "\n" + e.message + "\n(Check for a missing comma or quote.)";
+      document.body.prepend(box);
+    });
+  </script>
+  <script src="data/main.js"></script>
+  <script src="js/load.js"></script>
+  <script src="assets/icons/library.js"></script>
+  <script>if (window.PROFILE_LOCAL && (window.LOCAL_PROFILES || []).length) document.write('<script src="assets/icons/private/library.js"><\/script>');</script>
+  <script src="js/icon-lib.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/cv.js"></script>
+  <script src="js/site.js"></script>
+</body>
+</html>

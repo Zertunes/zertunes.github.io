@@ -1,0 +1,11 @@
+node_modules/
+_site/
+package-lock.json
+pdf/
+# Only the published profile (see data/main.js) is uploaded. Other people's CVs stay on your computer.
+data/*
+!data/main.js
+!data/zertunes/
+# private details such as your phone number
+data/*/private.js
+assets/icons/private/

@@ -1,0 +1,47 @@
+# Every time you save a change to "main": build the PDFs and publish the site.
+name: Publish CV
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - name: Install the PDF maker
+        run: |
+          npm install --no-save playwright@1
+          npx playwright install --with-deps chromium
+      - name: Make the PDFs
+        run: node tools/make-pdf.js
+      - name: Collect the website files
+        run: |
+          mkdir _site
+          cp -r index.html edit.html css js assets pdf _site/
+          # only the published profile goes online
+          MAIN=$(sed -n 's/.*MAIN_PROFILE = "\([A-Za-z0-9_-]*\)".*/\1/p' data/main.js)
+          rm -rf _site/assets/icons/private
+          mkdir -p _site/data
+          cp -r data/main.js "data/$MAIN" _site/data/
+          rm -f _site/data/*/private.js
+          if [ -f CNAME ]; then cp CNAME _site/; fi
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4

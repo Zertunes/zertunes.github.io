@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 9.517 9.533">
+  <defs>
+    <style>
+      .cls-1{fill:#000000}
+    </style>
+  </defs>
+  <title>gender.svg</title>
+  <g id="Layer_1" data-name="Layer 1">
+    <polygon points="4.758,3.194 5.269,4.229 6.411,4.395 5.585,5.201 5.78,6.339 4.758,5.801 3.737,6.339 3.932,5.201 3.106,4.395 4.248,4.229" class="cls-1"/>
+    <path d="M0 7.897 L0 1.636 L9.517 1.636 L9.517 7.897 Z M4.758 1.668 L3.799 3.612 L1.654 3.924 L3.206 5.437 L2.84 7.573 L4.758 6.565 L6.677 7.573 L6.311 5.437 L7.863 3.924 L5.718 3.612 Z" class="cls-1"/>
+  </g>
+</svg>
