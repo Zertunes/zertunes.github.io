@@ -263,7 +263,7 @@ aside .org-card { padding: 0; overflow: hidden; }
 @keyframes flash { 0%, 40% { outline: 3px solid #e0367a; outline-offset: 4px; } 100% { outline: 3px solid transparent; outline-offset: 4px; } }
 
 /* ---------- narrower screens ---------- */
-@media (max-width: 1180px) { .tools .dl span { display: none; } .tools .btn { padding: 10px; } .dock .links a:not(.active) span { display: none; } }
+@media (max-width: 1180px) { .tools .dl span { display: none; } .tools .btn { padding: 10px; }}
 @media (max-width: 959px) {
   .dock .links { display: none; }
   .brand { flex: 1; }
@@ -349,5 +349,19 @@ html.viewing { overflow: hidden; }
 /* small labels on jobs and schools */
 .when .kind { background: transparent; border-color: var(--accent); color: var(--accent); }
 
-/* many sections: only the current one keeps its name in the bar */
-@media (max-width: 1500px) { .dock .links.tight a:not(.active) span { display: none; } }
+/* the bar fits itself (fitDock in site.js): full names -> icons only -> menu button.
+   Icons only: the current section keeps its name, the others show theirs on hover or keyboard focus. */
+.dock.measuring .brand span { max-width: 14em; opacity: 1; translate: 0 0; transition: none; padding-left: 10px; }
+.dock.icons .links a { position: relative; }
+.dock.icons .links a:not(.active):not(.probe) span { position: absolute; top: calc(100% + 8px); left: 50%; translate: -50% 4px; padding: 4px 10px; border-radius: 99px;
+  background: var(--text); color: var(--paper); font-size: .8rem; opacity: 0; pointer-events: none; transition: opacity .15s, translate .15s; z-index: 5; }
+.dock.icons .links a:not(.active):hover span, .dock.icons .links a:not(.active):focus-visible span { opacity: 1; translate: -50% 0; }
+.dock.icons .links a.probe span { position: static; opacity: 1; }
+.dock.collapsed .links, .dock.collapsed .tools .lang { display: none; }
+.dock.collapsed .brand { flex: 1; }
+.dock.collapsed .burger { display: grid; }
+/* the name and the buttons never shrink: if there is not enough room the bar changes mode instead */
+.dock .brand, .dock .tools { flex: none; }
+.dock .tools .dl, .dock .tools .btn { white-space: nowrap; }
+.dock.collapsed .brand { flex: 1; }
+@media (max-width: 959px) { .dock .brand { flex: 1; } }

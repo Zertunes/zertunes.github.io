@@ -12,7 +12,7 @@ window.SETTINGS = {
   photo: "files/images/photo.jpg",
   defaultLanguage: "en",
   siteUrl: "",
-  layout: {},
+  layout: { cvAppColumns: 3 },
   languages: {
     en: { name: "English", button: "EN", pdf: "pdf/Sergio-Antunes-CV-EN" },
     pt: { name: "Português", button: "PT", match: ["pt"], pdf: "pdf/Sergio-Antunes-CV-PT" },
@@ -77,5 +77,5 @@ window.SETTINGS = {
     { id: "tag-design", name: "Design" },
   ],
   autoLanguage: { enabled: true, fallback: "en" },
-  display: { web: { internships: "section" }, cv: { internships: "badge" } },
+  display: { web: { internships: "section" }, cv: { internships: "section" } },
 };

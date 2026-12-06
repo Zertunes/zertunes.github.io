@@ -53,7 +53,7 @@
   function header() {
     $("nav").innerHTML = `<div class="dock">
       <a class="brand" href="#home" aria-label="${esc(P.name)}"><img src="${src(S.photo)}" alt=""><span>${esc(P.name)}</span></a>
-      <nav class="links${sections.length > 7 ? " tight" : ""}" aria-label="Menu">${navLinks()}</nav>
+      <nav class="links" aria-label="Menu">${navLinks()}</nav>
       <div class="tools">${langButtons()}${dlButton()}
         <button type="button" class="burger" aria-expanded="false" aria-controls="drawer" aria-label="${esc(ui.menu)}">${ico("menu")}</button></div>
     </div>
@@ -62,6 +62,26 @@
       <nav>${navLinks()}</nav>
       <div class="drawer-foot">${langButtons()}${dlButton()}</div>
     </div>`;
+  }
+
+  // The bar fits itself to the space: names + icons, then icons only (a name shows on hover and for the current section), then the menu button.
+  function fitDock() {
+    const dock = document.querySelector(".dock");
+    if (!dock) return;
+    const links = [...dock.querySelectorAll(".links a")];
+    dock.classList.remove("icons", "collapsed", "probe");
+    dock.classList.add("measuring");
+    const fits = () => dock.scrollWidth <= dock.clientWidth + 1;
+    let mode = "";
+    if (!fits()) {
+      // icons only, with room kept for the longest name (it shows when that section is current)
+      const longest = links.reduce((a, b) => (b.textContent.length > a.textContent.length ? b : a), links[0]);
+      dock.classList.add("icons"); longest?.classList.add("probe");
+      mode = fits() ? "icons" : "collapsed";
+      longest?.classList.remove("probe");
+    }
+    dock.classList.remove("measuring", "icons", "collapsed");
+    if (mode) dock.classList.add(mode);
   }
 
   function menu(open) {
@@ -531,11 +551,13 @@
     const y = scrollY;
     S = A.S; P = A.profile;
     A.theme();
-    home(); header(); findPdf(); route(keep);
+    home(); header(); fitDock(); findPdf(); route(keep);
     A.renderCV();
     if (keep === true) jump(y);
   }
   A.render = render;
+  addEventListener("resize", fitDock);
+  document.fonts?.ready.then(fitDock);
   if (A.params.get("view") === "cv") { document.body.classList.add("cv-view"); zoomCV(); addEventListener("resize", zoomCV); }
   addEventListener("hashchange", () => { route(); if (preview && parent !== window) parent.postMessage({ type: "hash", hash: location.hash }, "*"); });
   addEventListener("scroll", spy, { passive: true });

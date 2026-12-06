@@ -79,6 +79,9 @@ QR codes, registry numbers and signatures. Cover them in the picture itself: a b
 inside a PDF can leave the hidden content in the file. The pop-out discourages saving, but anyone
 who can see a picture can copy it.
 
+## Hiding private details on diplomas (safe preview)
+Double-click `tools/safe-preview.html` (it opens in your browser, nothing is uploaded). Drop a PDF, drag black boxes over private details or type a word to hide everywhere, then save the pictures. Put them in `data/<profile>/files/certificates/` and add them in the editor. `tools/safe-preview.py` does the same from the command line.
+
 ## Private details (phone number)
 
 Everything the website uses is public, so the phone number is not in it: visitors see **On request**,
