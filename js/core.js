@@ -227,7 +227,7 @@ window.APP = (function () {
       .format(Date.UTC(+y, +m - 1, 1));
     return day ? `${day}/${m}/${y}` : `${m}/${y}`;
   };
-  const range = (e, short) => `${fmtDate(e.start, short)}${e.start ? " – " : ""}${e.end ? fmtDate(e.end, short) : ui.present}`;
+  const range = (e, short) => (e.start && e.start === e.end ? fmtDate(e.start, short) : `${fmtDate(e.start, short)}${e.start ? " – " : ""}${e.end ? fmtDate(e.end, short) : ui.present}`);
 
   /* ---------- data and the links between it (re-run whenever the data changes) ---------- */
   function build() {

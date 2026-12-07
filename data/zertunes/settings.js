@@ -12,7 +12,7 @@ window.SETTINGS = {
   photo: "files/images/photo.jpg",
   defaultLanguage: "en",
   siteUrl: "",
-  layout: { cvAppColumns: 3 },
+  layout: { cvAppColumns: 3, photoY: 14 },
   languages: {
     en: { name: "English", button: "EN", pdf: "pdf/Sergio-Antunes-CV-EN" },
     pt: { name: "Português", button: "PT", match: ["pt"], pdf: "pdf/Sergio-Antunes-CV-PT" },
