@@ -74,6 +74,7 @@ window.SKILLS = {
       url: "https://www.adobe.com/products/indesign.html",
       app: true,
       group: "adobe",
+      icon: "indesign",
     },
     word: {
       name: "Microsoft Word",
@@ -198,6 +199,7 @@ window.SKILLS = {
       use: { en: "Vector", pt: "Vetorial" },
       url: "https://inkscape.org/",
       app: true,
+      icon: "inkscape",
     },
     wordpress: {
       name: "WordPress",
@@ -206,6 +208,7 @@ window.SKILLS = {
       use: "CMS",
       url: "https://wordpress.org/",
       app: true,
+      icon: "wordpress",
     },
     django: {
       name: "Django",
@@ -214,6 +217,7 @@ window.SKILLS = {
       use: "Framework",
       url: "https://www.djangoproject.com/",
       app: true,
+      icon: "django",
     },
     python: {
       name: "Python",
@@ -222,6 +226,15 @@ window.SKILLS = {
       use: { en: "Coding", pt: "Programação" },
       url: "https://www.python.org/",
       app: true,
+      icon: "python",
+    },
+    canva: {
+      category: "design",
+      name: "Canva",
+      app: true,
+      use: "Design",
+      url: "https://www.canva.com",
+      icon: "canva",
     },
     html: { name: "HTML", category: "web", short: "<>" },
     css: { name: "CSS", category: "web", short: "{ }" },

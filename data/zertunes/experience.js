@@ -49,6 +49,7 @@ window.EXPERIENCE = [
       "audioediting",
     ],
     workMode: "onsite",
+    logos: [{ image: "logo-escs", width: 10 }],
   },
   {
     id: "dayon",
@@ -168,6 +169,7 @@ window.EXPERIENCE = [
     },
     skills: ["theory", "singing", "piano", "choir", "auditions"],
     workMode: "onsite",
+    logos: [{ image: "logo-conservatorio-de-lisboa", width: 7 }],
   },
   {
     id: "webit",

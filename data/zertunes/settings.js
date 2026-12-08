@@ -9,7 +9,7 @@ window.SETTINGS = {
     muted: "#667085",
     line: "#111111",
   },
-  photo: "files/images/photo.jpg",
+  photo: "files/images/zertunes.jpg",
   defaultLanguage: "en",
   siteUrl: "",
   layout: { cvAppColumns: 3, photoY: 14 },

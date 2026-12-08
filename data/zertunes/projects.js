@@ -102,6 +102,7 @@ window.PROJECTS = [
     behance: "231079267",
     url: "https://www.behance.net/gallery/231079267/Estagio-Biblioteca-dos-Coruchus",
     tags: ["tag-internship", "tag-video", "tag-photo", "tag-multimedia"],
+    image: "files/images/biblioteca-dos-corucheus.jfif",
   },
   {
     id: "photography-troia",
@@ -117,6 +118,7 @@ window.PROJECTS = [
     behance: "231106895",
     url: "https://www.behance.net/gallery/231106895/Photography-Troia",
     tags: ["tag-personal", "tag-photo"],
+    image: "files/images/troia.jfif",
   },
   {
     id: "animations-2024",
@@ -132,6 +134,7 @@ window.PROJECTS = [
     behance: "210392465",
     url: "https://www.behance.net/gallery/210392465/Animations-2024",
     tags: ["tag-school", "tag-animation"],
+    image: "files/images/animations-2024.jfif",
   },
   {
     id: "camera-work",
@@ -147,6 +150,7 @@ window.PROJECTS = [
     behance: "173518511",
     url: "https://www.behance.net/gallery/173518511/Camera-Work-2023",
     tags: ["tag-school", "tag-video"],
+    image: "files/images/camera-work-2023.jfif",
   },
   {
     id: "videos-2022",
@@ -162,6 +166,7 @@ window.PROJECTS = [
     behance: "156294047",
     url: "https://www.behance.net/gallery/156294047/Videos-2022",
     tags: ["tag-school", "tag-video"],
+    image: "files/images/videos-2022.jfif",
   },
   {
     id: "creating-a-brand",
@@ -177,6 +182,7 @@ window.PROJECTS = [
     behance: "156290835",
     url: "https://www.behance.net/gallery/156290835/Creating-a-brand-2022",
     tags: ["tag-school", "tag-design"],
+    image: "files/images/brand-2022.jfif",
   },
   {
     id: "animation-and-drawings",
@@ -192,6 +198,7 @@ window.PROJECTS = [
     behance: "156289153",
     url: "https://www.behance.net/gallery/156289153/Animation-and-Drawings-2022",
     tags: ["tag-school", "tag-animation", "tag-design"],
+    image: "files/images/animations-2022.jfif",
   },
   {
     id: "artistic-images",
@@ -207,6 +214,7 @@ window.PROJECTS = [
     behance: "156294479",
     url: "https://www.behance.net/gallery/156294479/Artistical-Images-2022",
     tags: ["tag-school", "tag-design"],
+    image: "files/images/artistical-images-2022.jfif",
   },
   {
     id: "reacts-with-music",
@@ -222,6 +230,7 @@ window.PROJECTS = [
     behance: "156287373",
     url: "https://www.behance.net/gallery/156287373/Reacts-with-Music-2022",
     tags: ["tag-school", "tag-multimedia"],
+    image: "files/images/music-2022.jfif",
   },
   {
     id: "gender-equality",
@@ -237,5 +246,6 @@ window.PROJECTS = [
     behance: "156286435",
     url: "https://www.behance.net/gallery/156286435/Gender-Equality-2022",
     tags: ["tag-school", "tag-multimedia"],
+    image: "files/images/gender-2022.jfif",
   },
 ];
