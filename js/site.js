@@ -71,7 +71,7 @@
     const links = [...dock.querySelectorAll(".links a")];
     dock.classList.remove("icons", "collapsed", "probe");
     dock.classList.add("measuring");
-    const fits = () => dock.scrollWidth <= dock.clientWidth + 1;
+    const fits = () => dock.scrollWidth <= dock.clientWidth + 1;   // while measuring, the dock has extra padding (see css), which leaves a little room to spare
     let mode = "";
     if (!fits()) {
       // icons only, with room kept for the longest name (it shows when that section is current)
@@ -141,8 +141,10 @@
       </div>
     </section>
     <div class="wrap about">
-      <div class="card langs" data-edit="profile:Languages"><ul>${list(P.languages, (l) => `<li>${img(l.flag, "flag")}<strong>${esc(l.name)}</strong><span>${esc(l.level)}</span></li>`)}</ul>
-        <p class="legend">${list(t(P.languageChart).slice(1), (x) => `<span>${esc(x)}</span>`)}</p></div>
+      <div class="card langs" data-edit="profile:Languages"><h3 class="langs-title">${esc(ui.langsHeading)}</h3>
+        <ul>${list(P.languages, (l, i) => `<li><button type="button" class="lang-chip" data-lang-info="${i}" aria-expanded="false">${img(l.flag, "flag")}<strong>${esc(l.name)}</strong><span>${esc(l.level)}</span></button></li>`)}</ul>
+        <p class="legend">${list(t(P.languageChart).slice(1), (x) => `<span>${esc(x)}</span>`)}</p>
+        <div class="lang-pop" role="status" aria-live="polite" hidden></div></div>
       <ul class="facts">${list(P.info, (f) => `<li data-edit="profile:Personal details">${icon(f.icon, "ico")}<span>${esc(f.label)}: <strong>${esc(f.text)}</strong></span></li>`)}</ul>
       ${focusBar()}
     </div>`;
@@ -177,6 +179,36 @@
   const certButtons = (e, cls = "") => list(A.certs(e), (c, i) => {
     const inner = ico("award") + esc(t(c.label) || ui.certificate);
     return c.pages.length ? `<button type="button" class="${cls || "cert-open"}" data-cert="${esc(e.id)}:${i}" aria-haspopup="dialog">${inner}</button>` : link(c.url, inner, cls);
+  });
+  // what a flag means: the level is my own rating, unless a certificate or test result is added to that language in the editor
+  let langOpen = null;
+  function langPop(i, pin) {
+    const box = document.querySelector(".lang-pop"), chips = [...document.querySelectorAll(".lang-chip")];
+    if (!box) return;
+    chips.forEach((c) => c.setAttribute("aria-expanded", "false"));
+    if (i == null) { box.hidden = true; langOpen = null; return; }
+    const l = P.languages[i], chip = chips[i];
+    if (!l || !chip) return;
+    const proof = l.rating === "certified" && (t(l.proofLabel) || l.proofUrl) ? { label: l.proofLabel, url: l.proofUrl } : null;
+    const native = /^(native|nativo)$/i.test(String(l.level).trim());
+    box.innerHTML = `<strong>${esc(l.name)} · ${esc(l.level)}</strong><span>${esc(native ? ui.langNative : proof ? ui.langProof.replace("{label}", t(proof.label) || "") : ui.langSelf)}</span>${proof && proof.url ? link(proof.url, esc(ui.langProofOpen) + ico("arrow")) : ""}`;
+    box.hidden = false; chip.setAttribute("aria-expanded", "true"); langOpen = { i, pinned: !!pin };
+    const card = box.parentElement.getBoundingClientRect(), c = chip.getBoundingClientRect();
+    const half = box.offsetWidth / 2, mid = c.left + c.width / 2 - card.left;
+    box.style.left = Math.max(half + 8, Math.min(card.width - half - 8, mid)) + "px";
+    box.style.top = c.bottom - card.top + 8 + "px";   // right under the flag that was tapped
+  }
+  document.addEventListener("click", (ev) => {
+    if (document.body.classList.contains("picking")) return;
+    const b = ev.target.closest("[data-lang-info]");
+    if (b) { const i = Number(b.dataset.langInfo); langPop(langOpen && langOpen.i === i && langOpen.pinned ? null : i, true); }
+    else if (!ev.target.closest(".lang-pop")) langPop(null);
+  });
+  document.addEventListener("keydown", (ev) => { if (ev.key === "Escape") langPop(null); });
+  document.addEventListener("mouseover", (ev) => {
+    if (!matchMedia("(hover: hover)").matches || (langOpen && langOpen.pinned)) return;
+    const b = ev.target.closest("[data-lang-info]");
+    if (b) langPop(Number(b.dataset.langInfo), false); else if (langOpen && !ev.target.closest(".lang-pop")) langPop(null);
   });
   let viewer;
   function openCert(key) {
@@ -436,7 +468,8 @@
     const hash = decodeURIComponent(location.hash.slice(1));
     const [kind, id] = hash.split("/");
     const project = kind === "project" && A.projects.find((p) => p.id === id);
-    const exp = kind === "exp" && A.expById[id];
+    const certTarget = kind === "cert" && A.expById[String(id).split(":")[0]];   // link from the PDF: opens the page of that job or school with its certificate
+    const exp = (kind === "exp" && A.expById[id]) || certTarget;
     const skill = kind === "skill" && A.skills[id];
     const html = project ? projectPage(project) : exp ? expPage(exp) : skill ? skillPage(id) : "";
     const wasPage = !pageView.hidden;
@@ -445,7 +478,8 @@
     pageView.hidden = !html;
     homeView.hidden = !!html;
     const name = t(P.name), what = project ? t(project.title) : exp ? t(exp.org) : skill ? t(skill.name) : "";
-    document.title = html ? `${what} — ${name}` : `${name} — Portfolio`;
+    document.title = html ? `${what} - ${name}` : `${name} - Portfolio`;
+    if (certTarget) setTimeout(() => openCert(id), 60);
     if (keep === true) return spy();
     if (html) jump(0);
     else if (wasPage && homeScroll && hash === returnTo) jump(homeScroll);
@@ -557,6 +591,7 @@
   }
   A.render = render;
   addEventListener("resize", fitDock);
+  if (window.ResizeObserver) new ResizeObserver(() => { clearTimeout(window.__fd); window.__fd = setTimeout(fitDock, 60); }).observe(document.documentElement);
   document.fonts?.ready.then(fitDock);
   if (A.params.get("view") === "cv") { document.body.classList.add("cv-view"); zoomCV(); addEventListener("resize", zoomCV); }
   addEventListener("hashchange", () => { route(); if (preview && parent !== window) parent.postMessage({ type: "hash", hash: location.hash }, "*"); });

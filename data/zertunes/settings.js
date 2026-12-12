@@ -11,7 +11,7 @@ window.SETTINGS = {
   },
   photo: "files/images/zertunes.jpg",
   defaultLanguage: "en",
-  siteUrl: "",
+  siteUrl: "https://zertunes.github.io",
   layout: { cvAppColumns: 3, photoY: 14 },
   languages: {
     en: { name: "English", button: "EN", pdf: "pdf/Sergio-Antunes-CV-EN" },

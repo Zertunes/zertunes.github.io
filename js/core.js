@@ -83,6 +83,8 @@ window.APP = (function () {
       relevant: "Relevant", more: "More projects", details: "Show details", other: "More projects", otherSkills: "More tools and skills",
       contactTitle: "Let’s work together", website: "Official website", certificate: "See certificate", certNote: "Preview copy. Private details are covered.", details2: "Open page", search: "Search tools and skills…", appsOnly: "Apps only", noResults: "Nothing matches that search.", work: "Work Experience", apps: "Application Proficiency", skillsTitle: "Skills", moreProjects: "More projects", online: "Portfolio",
       grade: "Grade",
+      langsHeading: "Languages and my level in each", langSelf: "Self-assessed level (CEFR scale). Not an official certificate.", langProof: "Confirmed by: {label}",
+      langProofOpen: "See proof", selfNote: "Self-assessed levels", certLink: "Certificate", langNative: "Native language",
       internships: "Internships", achievements: "Extra-curricular & achievements", achievementsNav: "Extras", internship: "Internship",
       level: "Level", eqf: "EQF level {n}", gradeOf: "{value}/{max}", gradeShort: "{value} Grade", employment: "Employment type", workMode: "Work mode",
       "emp_full-time": "Full-time", "emp_part-time": "Part-time", "emp_self-employed": "Self-employed", emp_freelance: "Freelance", emp_contract: "Contract",
@@ -98,6 +100,8 @@ window.APP = (function () {
       relevant: "Relevante", more: "Mais projetos", details: "Ver detalhes", other: "Mais projetos", otherSkills: "Mais ferramentas e competências",
       contactTitle: "Vamos trabalhar juntos", website: "Site oficial", certificate: "Ver certificado", certNote: "Cópia de pré-visualização. Os dados privados estão ocultados.", details2: "Abrir página", search: "Procurar ferramentas e competências…", appsOnly: "Só aplicações", noResults: "Nada corresponde à pesquisa.", work: "Experiência Profissional", apps: "Aptidão nas Aplicações", skillsTitle: "Competências", moreProjects: "Mais projetos", online: "Portefólio",
       grade: "Nota",
+      langsHeading: "Idiomas e o meu nível em cada um", langSelf: "Nível autoavaliado (escala QECR). Não é um certificado oficial.", langProof: "Confirmado por: {label}",
+      langProofOpen: "Ver comprovativo", selfNote: "Níveis autoavaliados", certLink: "Certificado", langNative: "Língua materna",
       internships: "Estágios", achievements: "Extracurriculares e conquistas", achievementsNav: "Extras", internship: "Estágio",
       level: "Nível", eqf: "QNQ nível {n}", gradeOf: "{value}/{max}", gradeShort: "{value} Nota", employment: "Tipo de emprego", workMode: "Modo de trabalho",
       "emp_full-time": "Tempo inteiro", "emp_part-time": "Part-time", "emp_self-employed": "Trabalhador independente", emp_freelance: "Freelance", emp_contract: "Contrato",
@@ -181,6 +185,10 @@ window.APP = (function () {
   const KINDS = ["work", "internship", "education", "extra"];
   const EMPLOYMENT = ["full-time", "part-time", "self-employed", "freelance", "contract", "internship", "apprenticeship", "seasonal", "volunteer"];
   const MODES = ["onsite", "remote", "hybrid"];
+  // a native language needs no certificate: it is simply yours
+  const isNative = (l) => { const v = l && l.level; return (v && typeof v === "object" ? Object.values(v) : [v]).some((x) => /^(native|nativo|nativa|mother tongue|l[ií]ngua materna)$/i.test(String(x || "").trim())); };
+  // a language whose level is backed by a certificate or test (never a native one)
+  const proofOf = (l) => (l && l.rating === "certified" && !isNative(l) && (t(l.proofLabel) || l.proofUrl) ? { label: l.proofLabel, url: l.proofUrl, cv: l.proofCv !== false } : null);
   const kindOf = (e) => (KINDS.includes(e.type) ? e.type : "work");
   // "badge" = internships stay in the work list with a small label, "section" = their own section
   const display = (view) => ({ internships: "badge", achievements: "section", ...((S.display || {})[view] || {}) });
@@ -283,7 +291,7 @@ window.APP = (function () {
   }
 
   Object.assign(A, { params, store, lang, ui, t, esc, safeUrl, src, real, rich, list, iconSrc, iconURL, tinted, tint, tints, img, link, layout, size, theme, fmtDate, range, build, cvSections, certs,
-    SECTION_IDS, sectionPlan, sectionsFor, KINDS, EMPLOYMENT, MODES, kindOf, display, cvShows, itemsOf, levelText, gradeText, gradePill, bullet, addressInline, employmentText, modeText,
+    isNative, proofOf, SECTION_IDS, sectionPlan, sectionsFor, KINDS, EMPLOYMENT, MODES, kindOf, display, cvShows, itemsOf, levelText, gradeText, gradePill, bullet, addressInline, employmentText, modeText,
     refreshUI, isText, mainLang, filled, builtinStrings: strings });
   if (S && window.PROFILE) build();
   // the browser tab shows the profile photo

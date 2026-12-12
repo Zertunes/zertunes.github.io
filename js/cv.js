@@ -7,6 +7,17 @@
   let P;
 
   const fact = (f, edit) => `<li data-edit="profile:${edit}">${icon(f.icon)}<span>${esc(f.label)}: ${f.url ? link(f.url, esc(f.text)) : esc(f.text)}</span></li>`;
+  // languages sit in equal columns: up to 7 in one row, then balanced rows (10 languages = 2 rows of 5)
+  const langCols = () => { const n = Math.max(1, P.languages.length), max = Math.max(3, Number(A.layout?.cvLangMax) || 7); return Math.ceil(n / Math.ceil(n / max)); };
+  // the chart: under the flags in one compact line (default), beside them (the old look) or hidden; the "self-assessed" note stays unless the chart is hidden by an empty list
+  const chart = () => {
+    const lines = t(P.languageChart) || [], mode = P.chartStyle || "below";
+    if (!P.languages.length || mode === "off") return "";
+    if (mode === "side") return lines.length ? `<p class="c-chart">${list(lines, (x) => `<span>${esc(x)}</span>`)}</p>` : "";
+    const rest = lines.slice(1);   // the first line is the "Chart:" label, which the note replaces
+    const proven = P.languages.filter((l) => l.rating === "certified" && t(l.proofLabel));
+    return `<p class="c-chart c-chart-below"><span>${esc(ui.selfNote)}:</span>${list(rest, (x) => `<span>${esc(x)}</span>`)}${list(proven, (l) => `<span>✓ ${esc(l.name)}: ${esc(l.proofLabel)}</span>`)}</p>`;
+  };
   const header = () => `<header class="c-head${P.links.length ? "" : " c-no-links"}" data-edit="profile">
     <div class="c-photo"><img src="${src(A.S.photo)}" alt="${esc(P.name)}"></div>
     <div class="c-identity">
@@ -16,8 +27,8 @@
     </div>
     <div class="c-extra">
       <div class="c-lang-row">
-        <ul class="c-languages" data-edit="profile:Languages">${list(P.languages, (l) => `<li>${img(l.flag, "c-flag")}<span class="c-level">${esc(l.level)}</span><span>${esc(l.name)}</span></li>`)}</ul>
-        ${(t(P.languageChart) || []).length ? `<p class="c-chart">${list(t(P.languageChart), (x) => `<span>${esc(x)}</span>`)}</p>` : ""}
+        <ul class="c-languages" data-edit="profile:Languages" style="--c-lang-cols:${langCols()}">${list(P.languages, (l) => `<li>${img(l.flag, "c-flag")}<span class="c-level">${esc(l.level)}</span><span class="c-lname">${esc(l.name)}</span></li>`)}</ul>
+        ${chart()}
       </div>
       ${P.links.length ? `<ul class="c-facts c-links">${list(P.links, (l) => `<li data-edit="profile:Websites">${icon(l.icon)}<span>${esc(l.label)}: ${link(l.url, esc(l.url))}</span></li>`)}</ul>` : ""}
     </div>
@@ -29,6 +40,15 @@
     A.cvShows("employment") ? esc(A.employmentText(e)) : "", A.cvShows("mode") ? esc(A.modeText(e)) : "",
     A.cvShows("location") && !e.address && e.location ? esc(e.location) : "",
   ].filter(Boolean).join(" · ");
+  // a link to the certificate: pictures live on the website (they open in the pop-out there), plain addresses are linked directly
+  const certLinks = (e) => {
+    if (!A.cvShows("cert")) return "";
+    const site = A.S.siteUrl ? A.S.siteUrl.replace(/\/+$/, "") + "/" : "";
+    return A.certs(e).map((c, i) => {
+      const url = c.pages.length ? (site ? `${site}#cert/${encodeURIComponent(e.id)}:${i}` : "") : c.url;
+      return url ? ` <span class="c-meta">·</span> ${link(url, esc(t(c.label) || ui.certLink) + " ↗", "c-cert")}` : "";
+    }).join("");
+  };
   const pill = (x) => (x ? `<span class="c-pill">${esc(x)}</span>` : "");
   function entry(e, i, items, badge) {
     if (e.pdf === false && !(A.focused && A.relevant(e))) return "";
@@ -46,7 +66,7 @@
         link(e.url, `<img src="${A.iconURL(l.image, l.color || A.tint("cvLogos"))}" alt="" style="width:${Number(l.width) || 7}em">`))}</div>` : ""}</div>
       <div class="c-body">
         <h3>${esc(e.role)} - ${pills ? pills + " " : ""}<span class="c-date">[${esc(A.range(e))}]</span></h3>
-        <p class="c-place">${tag}${link(e.url, esc(e.org))}${inline ? ` - <span class="c-address">${esc(e.address)}</span>` : ""}${meta ? ` <span class="c-meta">· ${meta}</span>` : ""}</p>
+        <p class="c-place">${tag}${link(e.url, esc(e.org))}${inline ? ` - <span class="c-address">${esc(e.address)}</span>` : ""}${meta ? ` <span class="c-meta">· ${meta}</span>` : ""}${full ? certLinks(e) : ""}</p>
         ${own ? `<p class="c-address c-address-line">${esc(e.address)}</p>` : ""}
         ${full && e.summary ? `<p class="c-text">${A.bullet(e.summary, "cv")}</p>` : ""}
         ${full ? `<ul class="c-bullets">${list(t(e.bullets) || [], (b) => `<li>${A.bullet(b, "cv")}</li>`)}</ul>` : ""}
@@ -205,7 +225,17 @@
       for (let s = 1 + A.size("cvGrow") / 100; s > 1.001; s -= 0.02) if ((await at(s)) === 1) { best = s; break; }
     }
     await at(best);
+    fitLines(cv);
     cv.classList.remove("measuring");
+  }
+  // one-line captions (the chart, the certificates) get a little smaller when the room is tight, instead of wrapping
+  function fitLines(root) {
+    root.querySelectorAll(".c-fit").forEach((el) => {
+      el.style.fontSize = "";
+      let fs = parseFloat(getComputedStyle(el).fontSize);
+      const need = () => [...el.children].reduce((w, c) => w + c.getBoundingClientRect().width, 0) + (parseFloat(getComputedStyle(el).columnGap) || 0) * (el.children.length - 1);
+      while (need() > el.clientWidth + 0.5 && fs > 4.5) { fs -= 0.25; el.style.fontSize = fs + "px"; }
+    });
   }
   A.renderCV = () => { A.cvReady = draw(); return A.cvReady; };
 })();

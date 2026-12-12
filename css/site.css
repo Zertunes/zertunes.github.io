@@ -29,9 +29,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* ---------- header ---------- */
 #nav { position: sticky; top: 0; z-index: 20; height: 0; }
-.dock { width: min(var(--w-width, 1160px), 100% - 24px); margin: 0 auto; transform: translateY(14px); display: flex; align-items: center; gap: 12px; padding: 8px 8px 8px 10px; border-radius: 99px;
+.dock { width: min(var(--w-width, 1160px), 100% - 24px); margin: 0 auto; transform: translateY(12px); display: flex; align-items: center; gap: 12px; padding: 8px 8px 8px 10px; border-radius: 99px;
   background: color-mix(in srgb, var(--paper) 82%, transparent); backdrop-filter: blur(14px) saturate(1.5); -webkit-backdrop-filter: blur(14px) saturate(1.5); border: 1px solid var(--edge); box-shadow: var(--shadow); transition: transform .25s; }
-.scrolled .dock { transform: translateY(8px); }
 .brand { display: flex; align-items: center; gap: 10px; color: var(--text); font-family: "Head", sans-serif; font-size: .95rem; white-space: nowrap; }
 .brand:hover { text-decoration: none; }
 .brand img { width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--line); object-fit: cover; object-position: var(--photo-x, 50%) var(--photo-y, 50%); }
@@ -90,6 +89,14 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .langs ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px var(--w-flag-gap, 44px); min-width: 0; }
 .langs li { display: flex; flex-direction: column; align-items: center; line-height: 1.3; min-width: 84px; text-align: center; }
 .flag { width: var(--w-flag, 46px); height: calc(var(--w-flag, 46px) * .66); object-fit: cover; border-radius: 5px; box-shadow: 0 0 0 1px rgb(0 0 0 / .08); margin-bottom: 8px; }
+.langs { position: relative; }
+.langs-title { flex: 0 0 100%; margin: -4px 0 -6px; text-align: center; font-size: .85rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.lang-chip { display: flex; flex-direction: column; align-items: center; background: none; border: 0; padding: 6px 8px; margin: -6px -8px; border-radius: 12px; font: inherit; color: inherit; line-height: 1.3; cursor: help; }
+.lang-chip:hover, .lang-chip[aria-expanded="true"] { background: var(--side); }
+.lang-chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.lang-pop { position: absolute; top: 100%; translate: -50% 0; z-index: 6; width: min(320px, calc(100% - 24px)); display: grid; gap: 4px; padding: 12px 14px; border-radius: 14px; background: var(--text); color: var(--paper); font-size: .9rem; line-height: 1.4; box-shadow: var(--shadow); text-align: left; }
+.lang-pop[hidden] { display: none; }
+.lang-pop a { color: var(--paper); text-decoration: underline; }
 .langs li span, .legend { color: var(--muted); font-size: .9rem; }
 .legend span { display: block; }
 .legend.grading { display: flex; flex-wrap: wrap; gap: 0 16px; margin-top: -18px; margin-bottom: 26px; }
@@ -231,9 +238,9 @@ aside h4 { margin-top: 0; }
 .error-box { position: relative; z-index: 50; background: #fff2f0; color: #8a1500; border: 2px solid #d4380d; margin: 12px; padding: 12px; white-space: pre-wrap; }
 
 /* header name: hidden while the big name is on screen */
-.brand span { max-width: 0; overflow: hidden; opacity: 0; translate: 0 8px; transition: opacity .3s, translate .3s, max-width .4s; }
-.named .brand span { max-width: 14em; opacity: 1; translate: 0 0; }
-.brand { gap: 0; } .brand span { padding-left: 0; } .named .brand span { padding-left: 10px; }
+.brand span { max-width: 14em; overflow: hidden; opacity: 0; translate: -8px 0; transition: opacity .7s ease, translate .7s ease; }
+.named .brand span { opacity: 1; translate: 0 0; }
+.brand { gap: 0; } .brand span { padding-left: 10px; }
 
 .exp h3 a { color: inherit; }
 .open { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 18px; font-weight: 600; }
@@ -351,6 +358,7 @@ html.viewing { overflow: hidden; }
 
 /* the bar fits itself (fitDock in site.js): full names -> icons only -> menu button.
    Icons only: the current section keeps its name, the others show theirs on hover or keyboard focus. */
+.dock.measuring { padding-right: 24px; }
 .dock.measuring .brand span { max-width: 14em; opacity: 1; translate: 0 0; transition: none; padding-left: 10px; }
 .dock.icons .links a { position: relative; }
 .dock.icons .links a:not(.active):not(.probe) span { position: absolute; top: calc(100% + 8px); left: 50%; translate: -50% 4px; padding: 4px 10px; border-radius: 99px;

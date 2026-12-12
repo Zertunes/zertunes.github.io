@@ -448,8 +448,11 @@
       G("Websites", [F_("links", "items", "Websites", { keep: true, title: (x) => text(x.label), make: () => ({ icon: "website", label: "Website", url: "https://" }),
         fields: () => [F_("icon", "icon", "Icon"), F_("label", "bi", "Label", { keep: true }), F_("url", "url", "Address", { keep: true }), F_("text", "bi", "Short text for the footer (optional)", { view: "web" })] })]),
       G("Languages", [F_("languages", "items", "Languages", { keep: true, title: (x) => `${text(x.name)} (${text(x.level)})`, make: () => ({ flag: "flag-pt", level: "A1", name: "Language" }),
-        fields: () => [F_("flag", "icon", "Flag", { group: "flags", keep: true }), F_("level", "bi", "Level", { keep: true }), F_("name", "bi", "Language", { keep: true })] }),
-        F_("languageChart", "bilist", "Language chart", { keep: true, hint: "One line each. Empty = no chart." })]),
+        fields: () => [F_("flag", "icon", "Flag", { group: "flags", keep: true }), F_("level", "bi", "Level", { keep: true }), F_("name", "bi", "Language", { keep: true }),
+          F_("rating", "select", "Where does this level come from?", { view: "web", def: "", options: [["", "My own rating (self-assessed)"], ["certified", "A certificate or test result"]], hint: "Shown in the small popup when someone taps or hovers the flag on the website." }),
+          F_("proofLabel", "bi", "Certificate or test (e.g. Duolingo English Test)", { view: "web", keep: true }), F_("proofUrl", "url", "Link to the proof (optional)", { view: "web" })] }),
+        F_("languageChart", "bilist", "Language chart", { keep: true, hint: "One line each. Empty = no chart. The first line is only a label; the CV shows “Self-assessed levels:” instead." }),
+        F_("chartStyle", "select", "Language chart on the CV", { view: "pdf", def: "", options: [["", "Under the flags, in one compact line"], ["side", "Beside the flags (old look)"], ["off", "Hidden"]] })]),
       G("Small notes", [F_("gradingNote", "bilist", "Grading note", { keep: true, hint: "Empty = no note." }),
         F_("credit", "bi", "Credit line at the bottom", { view: "web", hint: "Empty = no line." })]),
       G("Icons floating around your photo", [F_("floatingIcons", "refs", "Choose the apps", { keep: true, view: "web", source: () => skillOptions().filter(([id]) => K().items[id].icon || K().items[id].short) })], { target: S() }),
@@ -744,7 +747,7 @@
       choose("Where the address goes", A.display("cv").address || "auto", [["auto", "Automatic: short ones stay next to the company, long ones get their own line"], ["inline", "Always next to the company"], ["line", "Always on its own line"]],
         (v) => { if (v === "auto") delete side("cv").address; else side("cv").address = v; if (!Object.keys(side("cv")).length) delete D().cv; }, "pdf", "Each entry can override this under More details."),
       h("h3", {}, "On the CV, also show"),
-      h("div", { class: "checks" }, show("employment", "Employment type"), show("mode", "Remote / on-site"), show("location", "Place"), show("level", "Level"), show("grade", "Grade")),
+      h("div", { class: "checks" }, show("employment", "Employment type"), show("mode", "Remote / on-site"), show("location", "Place"), show("level", "Level"), show("grade", "Grade"), show("cert", "Link to the certificate (needs your site address)")),
       btn("Open Page sections", () => open("page"), { class: "quiet" })]);
   }
   function skillsOptions() {
@@ -1105,7 +1108,7 @@
     if (share.lang) q.push("lang=" + share.lang);
     return q.length ? "?" + q.join("&") : "";
   }
-  const shareUrl = (query) => (S().siteUrl ? S().siteUrl.replace(/\/*$/, "/") : "https://YOUR-SITE-ADDRESS/") + query;
+  const shareUrl = (query) => (S().siteUrl ? S().siteUrl.replace(/\/+$/, "") + "/" : "https://YOUR-SITE-ADDRESS/") + query;
   function loadQuery(query) {
     const q = new URLSearchParams(query);
     ["show", "hide", "focus"].forEach((k) => { share[k] = new Set((q.get(k) || "").split(",").filter(Boolean)); });
