@@ -1,4 +1,4 @@
-/*  JOBS AND SCHOOLS — sorted by "start", newest first.
+/*  JOBS AND SCHOOLS - sorted by "start", newest first.
     Edit visually: open the site with ?dev at the end of the address. Editing this file by hand works too. */
 window.EXPERIENCE = [
   {

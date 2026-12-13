@@ -2,11 +2,11 @@
 window.FILES = (function () {
   "use strict";
   const DATA = [
-    ["settings.js", "SETTINGS", "SETTINGS — colours, sizes, photo, languages and focus views."],
-    ["profile.js", "PROFILE", "ABOUT YOU — header, contacts, languages, extra sections."],
-    ["skills.js", "SKILLS", "SKILLS AND TOOLS — defined once here, referred to by id in experience.js and projects.js."],
-    ["experience.js", "EXPERIENCE", "JOBS AND SCHOOLS — sorted by \"start\", newest first."],
-    ["projects.js", "PROJECTS", "PROJECTS — shown in this order. \"from\" lists ids from experience.js."],
+    ["settings.js", "SETTINGS", "SETTINGS - colours, sizes, photo, languages and focus views."],
+    ["profile.js", "PROFILE", "ABOUT YOU - header, contacts, languages, extra sections."],
+    ["skills.js", "SKILLS", "SKILLS AND TOOLS - defined once here, referred to by id in experience.js and projects.js."],
+    ["experience.js", "EXPERIENCE", "JOBS AND SCHOOLS - sorted by \"start\", newest first."],
+    ["projects.js", "PROJECTS", "PROJECTS - shown in this order. \"from\" lists ids from experience.js."],
   ];
 
   /* ---------- writing readable JavaScript ---------- */

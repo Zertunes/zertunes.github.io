@@ -9,14 +9,15 @@
   const fact = (f, edit) => `<li data-edit="profile:${edit}">${icon(f.icon)}<span>${esc(f.label)}: ${f.url ? link(f.url, esc(f.text)) : esc(f.text)}</span></li>`;
   // languages sit in equal columns: up to 7 in one row, then balanced rows (10 languages = 2 rows of 5)
   const langCols = () => { const n = Math.max(1, P.languages.length), max = Math.max(3, Number(A.layout?.cvLangMax) || 7); return Math.ceil(n / Math.ceil(n / max)); };
-  // the chart: under the flags in one compact line (default), beside them (the old look) or hidden; the "self-assessed" note stays unless the chart is hidden by an empty list
+  // the chart: under the flags in one compact line (default), beside them (the old look) or hidden. Every word of it is yours: the lines are written in the editor.
   const chart = () => {
     const lines = t(P.languageChart) || [], mode = P.chartStyle || "below";
     if (!P.languages.length || mode === "off") return "";
-    if (mode === "side") return lines.length ? `<p class="c-chart">${list(lines, (x) => `<span>${esc(x)}</span>`)}</p>` : "";
-    const rest = lines.slice(1);   // the first line is the "Chart:" label, which the note replaces
-    const proven = P.languages.filter((l) => l.rating === "certified" && t(l.proofLabel));
-    return `<p class="c-chart c-chart-below"><span>${esc(ui.selfNote)}:</span>${list(rest, (x) => `<span>${esc(x)}</span>`)}${list(proven, (l) => `<span>✓ ${esc(l.name)}: ${esc(l.proofLabel)}</span>`)}</p>`;
+    const main = !lines.length ? "" : mode === "side" ? `<p class="c-chart">${list(lines, (x) => `<span>${esc(x)}</span>`)}</p>`
+      : `<p class="c-chart c-chart-below c-fit">${list(lines, (x) => `<span>${esc(x)}</span>`)}</p>`;
+    // languages backed by a certificate or test (the tick box "Show this on the CV" of each language)
+    const proven = P.languages.map((l) => ({ l, p: A.proofOf(l) })).filter((x) => x.p && x.p.cv);
+    return main + (proven.length ? `<p class="c-chart c-chart-below c-proof c-fit">${list(proven, ({ l, p }) => `<span>✓ ${esc(l.name)}: ${esc(p.label)}</span>`)}</p>` : "");
   };
   const header = () => `<header class="c-head${P.links.length ? "" : " c-no-links"}" data-edit="profile">
     <div class="c-photo"><img src="${src(A.S.photo)}" alt="${esc(P.name)}"></div>

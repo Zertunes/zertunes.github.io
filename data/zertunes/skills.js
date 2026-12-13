@@ -1,4 +1,4 @@
-/*  SKILLS AND TOOLS — defined once here, referred to by id in experience.js and projects.js.
+/*  SKILLS AND TOOLS - defined once here, referred to by id in experience.js and projects.js.
     Edit visually: open the site with ?dev at the end of the address. Editing this file by hand works too. */
 window.SKILLS = {
   categories: [

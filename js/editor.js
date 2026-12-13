@@ -350,7 +350,7 @@
       const id = "refs-" + f.k;
       const find = h("input", { type: "search", placeholder: "Filter…", "aria-label": "Filter " + f.label });
       find.addEventListener("input", () => chips.querySelectorAll("button").forEach((b) => { b.hidden = !b.dataset.name.includes(find.value.toLowerCase()); }));
-      const det = h("details", { class: "refs", open: ui.openRows.has(id) }, h("summary", {}, chosen.length ? chosen.map((c) => (options.find(([x]) => x === c) || [c, c])[1]).join(", ") : "None chosen — click to choose"), find, chips);
+      const det = h("details", { class: "refs", open: ui.openRows.has(id) }, h("summary", {}, chosen.length ? chosen.map((c) => (options.find(([x]) => x === c) || [c, c])[1]).join(", ") : "None chosen - click to choose"), find, chips);
       det.addEventListener("toggle", () => { det.open ? ui.openRows.add(id) : ui.openRows.delete(id); });
       return box(f, det);
     },
@@ -379,6 +379,7 @@
   }
   const render = (obj, schema) => schema.map((f) => {
     if (f.type === "title") return h("h3", {}, f.label);
+    if (f.type === "note") return h("small", { class: "field" }, f.label);
     if (f.type === "group") return fold(`${ui.open}/${f.label}`, f.label, () => render(f.target || obj, f.fields), f.open);
     return fields[f.type](obj, f);
   });
@@ -410,7 +411,7 @@
   /* ---------- what can be edited ---------- */
   const F_ = (k, type, label, more = {}) => ({ k, type, label, ...more });
   const skillOptions = () => Object.entries(K().items).map(([id, s]) => [id, text(s.name) || id]);
-  const expOptions = () => state.EXPERIENCE.map((e) => [e.id, `${text(e.org)} — ${text(e.role)}`]);
+  const expOptions = () => state.EXPERIENCE.map((e) => [e.id, `${text(e.org)} - ${text(e.role)}`]);
   const linkFields = () => [F_("label", "bi", "Button text", { keep: true }), F_("url", "url", "Address or file", { keep: true }),
     F_("side", "check", "Use the side colour (instead of the accent colour)")];
   const linkList = (k, label, path) => F_(k, "items", label, { path, keep: true, title: (x) => text(x.label), fields: linkFields, make: () => ({ label: "Open", url: "" }) });
@@ -448,10 +449,14 @@
       G("Websites", [F_("links", "items", "Websites", { keep: true, title: (x) => text(x.label), make: () => ({ icon: "website", label: "Website", url: "https://" }),
         fields: () => [F_("icon", "icon", "Icon"), F_("label", "bi", "Label", { keep: true }), F_("url", "url", "Address", { keep: true }), F_("text", "bi", "Short text for the footer (optional)", { view: "web" })] })]),
       G("Languages", [F_("languages", "items", "Languages", { keep: true, title: (x) => `${text(x.name)} (${text(x.level)})`, make: () => ({ flag: "flag-pt", level: "A1", name: "Language" }),
-        fields: () => [F_("flag", "icon", "Flag", { group: "flags", keep: true }), F_("level", "bi", "Level", { keep: true }), F_("name", "bi", "Language", { keep: true }),
-          F_("rating", "select", "Where does this level come from?", { view: "web", def: "", options: [["", "My own rating (self-assessed)"], ["certified", "A certificate or test result"]], hint: "Shown in the small popup when someone taps or hovers the flag on the website." }),
-          F_("proofLabel", "bi", "Certificate or test (e.g. Duolingo English Test)", { view: "web", keep: true }), F_("proofUrl", "url", "Link to the proof (optional)", { view: "web" })] }),
-        F_("languageChart", "bilist", "Language chart", { keep: true, hint: "One line each. Empty = no chart. The first line is only a label; the CV shows “Self-assessed levels:” instead." }),
+        fields: (x) => [F_("flag", "icon", "Flag", { group: "flags", keep: true }), F_("level", "bi", "Level", { keep: true }), F_("name", "bi", "Language", { keep: true }),
+          ...(A.isNative(x) ? [{ type: "note", label: "A native language needs no certificate." }] : [
+            F_("rating", "select", "Where does this level come from?", { def: "", redraw: true, options: [["", "My own rating (self-assessed)"], ["certified", "A certificate or test result"]], hint: "Shown in the small popup when someone taps or hovers the flag on the website, and on the CV if you tick the box below." }),
+            ...(x.rating === "certified" ? [
+              F_("proofLabel", "bi", "Certificate or test (e.g. Duolingo English Test)", { keep: true }),
+              F_("proofCv", "check", "Show this on the CV (under the language chart)", { view: "pdf", def: true }),
+              F_("proofUrl", "url", "Link to the proof (optional, website popup only)", { view: "web" })] : [])])] }),
+        F_("languageChart", "bilist", "Language chart", { keep: true, hint: "One line each. Empty = no chart. The CV and the website show it exactly as you write it." }),
         F_("chartStyle", "select", "Language chart on the CV", { view: "pdf", def: "", options: [["", "Under the flags, in one compact line"], ["side", "Beside the flags (old look)"], ["off", "Hidden"]] })]),
       G("Small notes", [F_("gradingNote", "bilist", "Grading note", { keep: true, hint: "Empty = no note." }),
         F_("credit", "bi", "Credit line at the bottom", { view: "web", hint: "Empty = no line." })]),
@@ -1076,7 +1081,7 @@
     const q = (ui.filter.uistr || "").toLowerCase();
     const builtin = (l, k) => (A.builtinStrings[l] || {})[k];
     const rows = keys.filter((k) => !q || (k + " " + A.builtinStrings.en[k]).toLowerCase().includes(q)).map((k) => h("div", { class: "ui-row" },
-      h("small", {}, k.replace(/^emp_|^mode_/, "") + (UI_HELP[k] ? " — " + UI_HELP[k] : "")),
+      h("small", {}, k.replace(/^emp_|^mode_/, "") + (UI_HELP[k] ? " - " + UI_HELP[k] : "")),
       input(false, (S().strings || {})[cur] && S().strings[cur][k], (v) => { const m = (strings()[cur] ||= {}); if (v) m[k] = v; else delete m[k]; if (!Object.keys(m).length) delete strings()[cur]; if (!Object.keys(S().strings).length) delete S().strings; },
         { placeholder: builtin(cur, k) || A.builtinStrings.en[k], "aria-label": k })));
     const find = h("input", { type: "search", placeholder: "Find a text…", value: ui.filter.uistr || "", "aria-label": "Find an interface text" });
@@ -1091,7 +1096,7 @@
           list.map((x) => h("div", { class: "card" },
             h("div", { class: "row between" }, h("small", {}, `${x.where} · ${x.label}`), btn("Open", () => open(x.ref))),
             h("p", { class: "source" }, [].concat(getL(x.o, x.k, MAIN_L())).join("\n")),
-            input(true, "", (v) => setL(x.o, x.k, cur, x.list ? lines(v) : v, true), { placeholder: x.list ? `${langName(cur)} — one line per bullet` : langName(cur), "aria-label": `${langName(cur)} for ${x.label}` })))],
+            input(true, "", (v) => setL(x.o, x.k, cur, x.list ? lines(v) : v, true), { placeholder: x.list ? `${langName(cur)} - one line per bullet` : langName(cur), "aria-label": `${langName(cur)} for ${x.label}` })))],
       fold("tr:interface", `Interface texts in ${langName(cur)} (buttons, section titles, “Grade”, “Level”…)`, () => [
         h("small", {}, "Words the website and CV use around your content. Empty = the built-in text (shown faded)."), find, rows], UI_open()),
     ];
@@ -1130,7 +1135,7 @@
     };
     const group = (key, title, rows, ids) => {
       const n = ids.filter((id) => share.show.has(id) || share.hide.has(id)).length;
-      const det = h("details", { open: ui.openRows.has("share:" + key) }, h("summary", {}, `${title}${n ? ` — ${n} changed` : ""}`),
+      const det = h("details", { open: ui.openRows.has("share:" + key) }, h("summary", {}, `${title}${n ? ` - ${n} changed` : ""}`),
         h("div", { class: "entries" }, h("div", { class: "row" }, h("small", {}, "Whole group:"), btn("Highlight all", () => setMode(ids, "show")), btn("Hide all", () => setMode(ids, "hide")), btn("Normal", () => setMode(ids, ""))), rows));
       det.addEventListener("toggle", () => { det.open ? ui.openRows.add("share:" + key) : ui.openRows.delete("share:" + key); });
       return det;

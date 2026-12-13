@@ -189,8 +189,8 @@
     if (i == null) { box.hidden = true; langOpen = null; return; }
     const l = P.languages[i], chip = chips[i];
     if (!l || !chip) return;
-    const proof = l.rating === "certified" && (t(l.proofLabel) || l.proofUrl) ? { label: l.proofLabel, url: l.proofUrl } : null;
-    const native = /^(native|nativo)$/i.test(String(l.level).trim());
+    const proof = A.proofOf(l);
+    const native = A.isNative(l);
     box.innerHTML = `<strong>${esc(l.name)} · ${esc(l.level)}</strong><span>${esc(native ? ui.langNative : proof ? ui.langProof.replace("{label}", t(proof.label) || "") : ui.langSelf)}</span>${proof && proof.url ? link(proof.url, esc(ui.langProofOpen) + ico("arrow")) : ""}`;
     box.hidden = false; chip.setAttribute("aria-expanded", "true"); langOpen = { i, pinned: !!pin };
     const card = box.parentElement.getBoundingClientRect(), c = chip.getBoundingClientRect();
@@ -432,10 +432,11 @@
           ${made.length ? `<h2>${esc(ui.fromThis)}</h2><div class="proj-grid">${list(made, tile)}</div>` : ""}
         </div>
         <aside>
-          <div class="card org-card">${logos(e)}<div>
-            ${e.address ? `<p class="address">${esc(e.address)}</p>` : ""}
-            ${e.url ? link(e.url, ico("globe") + esc(ui.website), "btn primary") : ""}
-            ${certButtons(e, "btn side")}</div></div>
+          ${(() => {
+            // the white part under the logo only exists when there is something to put in it
+            const inner = [e.address ? `<p class="address">${esc(e.address)}</p>` : "", e.url ? link(e.url, ico("globe") + esc(ui.website), "btn primary") : "", certButtons(e, "btn side")].join("").trim();
+            return `<div class="card org-card">${logos(e)}${inner ? `<div>${inner}</div>` : ""}</div>`;
+          })()}
           ${e.skills.length ? `<div class="card"><h4>${esc(ui.used)}</h4>${chips(e.skills)}</div>` : ""}
         </aside>
       </div>`;

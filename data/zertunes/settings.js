@@ -1,4 +1,4 @@
-/*  SETTINGS — colours, sizes, photo, languages and focus views.
+/*  SETTINGS - colours, sizes, photo, languages and focus views.
     Edit visually: open the site with ?dev at the end of the address. Editing this file by hand works too. */
 window.SETTINGS = {
   colors: {

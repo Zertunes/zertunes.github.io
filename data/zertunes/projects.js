@@ -1,4 +1,4 @@
-/*  PROJECTS — shown in this order. "from" lists ids from experience.js.
+/*  PROJECTS - shown in this order. "from" lists ids from experience.js.
     Edit visually: open the site with ?dev at the end of the address. Editing this file by hand works too. */
 window.PROJECTS = [
   {
@@ -35,18 +35,18 @@ window.PROJECTS = [
       {
         list: {
           en: [
-            "**WASD** — move",
-            "**Space** — jump",
-            "**Shift** — sprint",
-            "**Ctrl** — crouch",
-            "**Left mouse button** — attack",
+            "**WASD** - move",
+            "**Space** - jump",
+            "**Shift** - sprint",
+            "**Ctrl** - crouch",
+            "**Left mouse button** - attack",
           ],
           pt: [
-            "**WASD** — andar",
-            "**Espaço** — saltar",
-            "**Shift** — correr",
-            "**Ctrl** — agachar",
-            "**Botão esquerdo do rato** — atacar",
+            "**WASD** - andar",
+            "**Espaço** - saltar",
+            "**Shift** - correr",
+            "**Ctrl** - agachar",
+            "**Botão esquerdo do rato** - atacar",
           ],
         },
       },
@@ -61,18 +61,18 @@ window.PROJECTS = [
       {
         list: {
           en: [
-            "**Sérgio Antunes** — development, 3D and 2D art and animation, audio engineering, menu and credits music, translation",
-            "**Lazar Mladenović** — the four gameplay songs, Serbian translation",
-            "**Rayan B. Milosav** — French and Romanian translation",
-            "**Luis Rodrigues** and **Nikolina Vel** — German translation",
-            "**Ricardo Guerra** and **Diogo Olas** — Chamanadough translation; Diogo also voices Jared",
+            "**Sérgio Antunes** - development, 3D and 2D art and animation, audio engineering, menu and credits music, translation",
+            "**Lazar Mladenović** - the four gameplay songs, Serbian translation",
+            "**Rayan B. Milosav** - French and Romanian translation",
+            "**Luis Rodrigues** and **Nikolina Vel** - German translation",
+            "**Ricardo Guerra** and **Diogo Olas** - Chamanadough translation; Diogo also voices Jared",
           ],
           pt: [
-            "**Sérgio Antunes** — desenvolvimento, arte e animação 3D e 2D, engenharia de som, música do menu e créditos, tradução",
-            "**Lazar Mladenović** — as quatro músicas de jogo, tradução para sérvio",
-            "**Rayan B. Milosav** — tradução para francês e romeno",
-            "**Luis Rodrigues** e **Nikolina Vel** — tradução para alemão",
-            "**Ricardo Guerra** e **Diogo Olas** — tradução para Chamanadough; o Diogo também dá voz ao Jared",
+            "**Sérgio Antunes** - desenvolvimento, arte e animação 3D e 2D, engenharia de som, música do menu e créditos, tradução",
+            "**Lazar Mladenović** - as quatro músicas de jogo, tradução para sérvio",
+            "**Rayan B. Milosav** - tradução para francês e romeno",
+            "**Luis Rodrigues** e **Nikolina Vel** - tradução para alemão",
+            "**Ricardo Guerra** e **Diogo Olas** - tradução para Chamanadough; o Diogo também dá voz ao Jared",
           ],
         },
       },
@@ -106,7 +106,7 @@ window.PROJECTS = [
   },
   {
     id: "photography-troia",
-    title: { en: "Photography — Tróia", pt: "Fotografia — Tróia" },
+    title: { en: "Photography - Tróia", pt: "Fotografia - Tróia" },
     date: "",
     kind: { en: "Photography", pt: "Fotografia" },
     from: [],

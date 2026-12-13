@@ -1,4 +1,4 @@
-/*  ABOUT YOU — header, contacts, languages, extra sections.
+/*  ABOUT YOU - header, contacts, languages, extra sections.
     Edit visually: open the site with ?dev at the end of the address. Editing this file by hand works too. */
 window.PROFILE = {
   name: "Sérgio Antunes",
@@ -41,12 +41,54 @@ window.PROFILE = {
   ],
   languages: [
     { flag: "flag-pt", level: { en: "Native", pt: "Nativo" }, name: { en: "Portuguese", pt: "Português" } },
-    { flag: "flag-us", level: "C2", name: { en: "English", pt: "Inglês" } },
-    { flag: "flag-fr", level: "A1", name: { en: "French", pt: "Francês" } },
-    { flag: "flag-es", level: "A1", name: { en: "Spanish", pt: "Espanhol" } },
-    { flag: "flag-de", level: "A1", name: { en: "German", pt: "Alemão" } },
-    { flag: "flag-jp", level: "A2", name: { en: "Japanese", pt: "Japonês" } },
-    { flag: "flag-ru", level: "A1", name: { en: "Russian", pt: "Russo" } },
+    {
+      flag: "flag-us",
+      level: "C2",
+      name: { en: "English", pt: "Inglês" },
+      rating: "certified",
+      proofLabel: "Duolingo Score -  115",
+      proofCv: false,
+    },
+    {
+      flag: "flag-jp",
+      level: "A2",
+      name: { en: "Japanese", pt: "Japonês" },
+      rating: "certified",
+      proofLabel: "Duolingo Score -  22",
+      proofCv: false,
+    },
+    {
+      flag: "flag-fr",
+      level: "A1",
+      name: { en: "French", pt: "Francês" },
+      rating: "certified",
+      proofCv: false,
+      proofLabel: "Duolingo Score -  10",
+    },
+    {
+      flag: "flag-es",
+      level: "A1",
+      name: { en: "Spanish", pt: "Espanhol" },
+      rating: "certified",
+      proofCv: false,
+      proofLabel: "Duolingo Score -  10",
+    },
+    {
+      flag: "flag-de",
+      level: "A1",
+      name: { en: "German", pt: "Alemão" },
+      rating: "certified",
+      proofLabel: "Duolingo Score -  18",
+      proofCv: false,
+    },
+    {
+      flag: "flag-ru",
+      level: "A1",
+      name: { en: "Russian", pt: "Russo" },
+      rating: "certified",
+      proofLabel: "Duolingo Score -  11",
+      proofCv: false,
+    },
   ],
   languageChart: {
     en: ["Chart:", "A1 & A2 - Basic user", "B1 & B2 - Independent user", "C1 & C2 - Proficient user"],

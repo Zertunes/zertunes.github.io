@@ -280,7 +280,7 @@ aside .org-card { padding: 0; overflow: hidden; }
   .detail { grid-template-columns: 1fr; }
   aside { position: static; }
 }
-/* phones: the compact layout — photo beside the name, blue section bands, logo above text */
+/* phones: the compact layout - photo beside the name, blue section bands, logo above text */
 @media (max-width: 700px) {
   body { background: var(--paper); font-size: calc(var(--w-text, 17px) - .5px); }
   .wrap { width: calc(100% - 32px); }
